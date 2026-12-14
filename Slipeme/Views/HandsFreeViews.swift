@@ -623,7 +623,7 @@ struct CameraFaceMappingOverlayCard: View {
     var body: some View {
         VStack(spacing: 0) {
             if !isCollapsed {
-                ZStack(alignment: .topTrailing) {
+                ZStack(alignment: .topLeading) {
                     if let session = headPoseService.previewSession {
                         CameraPreviewLayerView(session: session)
                             .frame(width: 144, height: 108)
@@ -645,20 +645,20 @@ struct CameraFaceMappingOverlayCard: View {
                     }
 
                     HStack(spacing: 4) {
-                        Circle()
-                            .fill(accentColor)
-                            .frame(width: 5.5, height: 5.5)
-                        Text(badgeLabel)
-                            .font(.system(size: 8.5, weight: .bold, design: .monospaced))
-                            .foregroundStyle(.white)
-                    }
-                    .padding(.horizontal, 5)
-                    .padding(.vertical, 2.5)
-                    .background(.black.opacity(0.55), in: Capsule())
-                    .padding(5)
-                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                        HStack(spacing: 4) {
+                            Circle()
+                                .fill(accentColor)
+                                .frame(width: 5.5, height: 5.5)
+                            Text(badgeLabel)
+                                .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                                .foregroundStyle(.white)
+                        }
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 2.5)
+                        .background(.black.opacity(0.55), in: Capsule())
 
-                    HStack(spacing: 4) {
+                        Spacer(minLength: 4)
+
                         Button {
                             headPoseService.startGuidedCalibration()
                         } label: {
@@ -688,6 +688,7 @@ struct CameraFaceMappingOverlayCard: View {
                     }
                     .padding(5)
                 }
+                .frame(width: 144, height: 108)
             } else {
                 Button {
                     withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
