@@ -459,3 +459,4 @@ window.addEventListener("pagehide", () => stopCamera());
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopCamera();
 });
+document.querySelector("#youtube-demo").addEventListener("click", () => stopCamera());

@@ -22,7 +22,8 @@
           >
           <nav>
             <a href="#how">How it works</a><a href="#hands">Live demo</a
-            ><a href="#devices">Mac &amp; iPhone</a><a href="#faq">FAQ</a>
+            ><a href="#devices">Mac &amp; iPhone</a><a href="#about">About me</a
+            ><a href="#faq">FAQ</a>
           </nav>
           <a
             class="pill github"
@@ -61,6 +62,8 @@
                 >Watch video
               </button>
             </div>
+            <a id="youtube-demo" href="https://www.youtube.com/watch?v=IBgJBp3G61M"
+              target="_blank" rel="noopener">Watch on YouTube ↗</a>
             <small id="live-note" role="status"
               >Live demo · Sample files only · Runs locally</small
             >
@@ -245,8 +248,8 @@
               </p>
               <a
                 class="pill dark"
-                href="https://github.com/Dr-RishTheFish/slipeme"
-                ><img src="assets/Github.svg" alt="" />Mac on GitHub ↗</a
+                href="https://github.com/Dr-RishTheFish/slipeme/releases/latest"
+                ><img src="assets/Github.svg" alt="" />Download for Mac ↗</a
               >
             </article>
             <article>
@@ -340,12 +343,38 @@
           </div>
         </div>
       </section>
+      <section class="wrap maker" id="about" aria-labelledby="maker-title">
+        <div class="initials" aria-hidden="true"><b>R</b><b>O</b></div>
+        <div>
+          <span class="maker-label">About me</span>
+          <h2 id="maker-title">Hi, I’m <em>Rishab Ohri.</em></h2>
+          <p>
+            I built Slipeme for Mac and iPhone. I study computer engineering at
+            UT Dallas, teach STEM at Big Brainbox, and have designed and
+            programmed robots for FIRST Robotics.
+          </p>
+          <p>
+            I like finding new ways to interact with everyday software. For
+            <a href="https://keyboard-sounder.vercel.app">Keyboard Sounder</a>,
+            I made each key sound different when you press it and when you
+            let go. In Slipeme, you can answer “Should I trash this file?”
+            with a nod or a shake. You still get the final say when you
+            review the queue.
+          </p>
+          <div class="maker-links">
+            <a class="pill dark" href="https://www.linkedin.com/in/rishab-ohri-7a053b227/">LinkedIn ↗</a>
+            <a class="pill" href="https://github.com/Dr-RishTheFish">GitHub ↗</a>
+          </div>
+        </div>
+      </section>
       <section class="wrap faq" id="faq">
         <h2>FAQ</h2>
         <details>
           <summary>How do I install Slipeme?</summary>
           <p>
-            Build the
+            On Apple silicon, <a href="https://github.com/Dr-RishTheFish/slipeme/releases/latest">download the Mac DMG</a>
+            and drag Slipeme into Applications. Version 1.0.0 is ad-hoc signed
+            and not notarized, so macOS may show a warning. To build from source, use the
             <a href="https://github.com/Dr-RishTheFish/slipeme-ios"
               >iPhone app</a
             >

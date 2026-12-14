@@ -1494,3 +1494,98 @@ footer.wrap {
 .policy ul {
   padding-left: 20px;
 }
+
+/* About the maker */
+.maker {
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 7%;
+  align-items: center;
+  padding: 105px 0;
+  border-bottom: 1px solid #dbe4ec;
+}
+.maker-label {
+  font: 29px Caveat, cursive;
+  color: #1462d9;
+}
+.maker h2 {
+  margin: 10px 0 22px;
+}
+.maker h2 em {
+  white-space: nowrap;
+}
+.maker p + p {
+  margin-top: 14px;
+}
+.maker p a {
+  color: #145dc6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.maker-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+.maker-links a {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+.maker-links a + a {
+  border-color: #cad7e6;
+}
+.initials {
+  display: flex;
+  justify-content: center;
+  container-type: inline-size;
+}
+.initials b {
+  display: grid;
+  place-items: center;
+  width: 47%;
+  aspect-ratio: .79;
+  font: italic 34cqw/1 "Times New Roman", serif;
+  padding-right: 3%;
+  border: 1.9cqw solid white;
+  border-radius: 5cqw;
+  background: #c3e1ff url(assets/meadow.webp) 25% center/cover;
+  box-shadow: 0 4cqw 8cqw #183c6826, 0 0 1cqw #183c681a;
+  transform: translateY(-9%) rotate(-12deg);
+}
+.initials b + b {
+  background: linear-gradient(145deg,#338bff,#1052c2);
+  color: white;
+  margin-left: -10%;
+  transform: translateY(9%) rotate(11deg);
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  nav {gap: 1.6vw; font-size: 13px;}
+}
+@media (max-width: 800px) {
+  .maker {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding: 76px 0 60px;
+    max-width: 510px;
+  }
+  .initials {
+    width: 185px;
+    margin: auto;
+  }
+  .maker h2 {font-size: clamp(32px, 9vw, 45px);}
+}
+
+#youtube-demo {
+  display: block;
+  width: fit-content;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #125acb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  #youtube-demo { margin-inline: auto; }
+}
