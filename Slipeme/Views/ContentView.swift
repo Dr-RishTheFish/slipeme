@@ -68,7 +68,7 @@ struct ContentView: View {
             || viewModel.showQuickMoveDrawer
             || viewModel.isScanning
             || viewModel.isCommittingTrash
-            || viewModel.filteredDeck.isEmpty
+            || (viewModel.filteredDeck.isEmpty && headPoseService.calibrationStep == .idle)
     }
 
     private let destructiveCoral = Color(red: 0.90, green: 0.29, blue: 0.27)
@@ -115,6 +115,23 @@ struct ContentView: View {
                 mainStage
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .environment(headPoseService)
+                    .overlay {
+                        if headPoseService.calibrationStep != .idle {
+                            HandsFreeCalibrationOverlay(headPoseService: headPoseService)
+                                .transition(.opacity)
+                        }
+                    }
+                    .overlay(alignment: .topTrailing) {
+                        if headPoseService.isEnabled,
+                           headPoseService.activeSource == .camera,
+                           !headPoseService.isPaused,
+                           (!viewModel.filteredDeck.isEmpty || headPoseService.calibrationStep != .idle) {
+                            CameraFaceMappingOverlayCard(headPoseService: headPoseService)
+                                .padding(.top, 10)
+                                .padding(.trailing, 16)
+                                .transition(.opacity.combined(with: .scale(scale: 0.94)))
+                        }
+                    }
             }
         }
         .frame(minWidth: 820, minHeight: 620)
