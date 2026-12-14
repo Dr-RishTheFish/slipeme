@@ -298,6 +298,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Slipeme;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Slipeme uses your camera locally on-device to detect head nods and shakes in Hands-Free Mode. No video is ever recorded or stored.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Slipeme uses AirPods head-tracking motion locally on-device in Hands-Free Mode. No motion data is ever stored or shared.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -338,6 +339,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Slipeme;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Slipeme uses your camera locally on-device to detect head nods and shakes in Hands-Free Mode. No video is ever recorded or stored.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Slipeme uses AirPods head-tracking motion locally on-device in Hands-Free Mode. No motion data is ever stored or shared.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

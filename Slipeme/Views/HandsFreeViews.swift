@@ -3,6 +3,7 @@ import SwiftUI
 
 struct HandsFreeToolbarControl: View {
     var headPoseService: HeadPoseCaptureService
+    @Binding var sourceModeRaw: String
     @Binding var sensitivityRaw: String
     @Binding var invertMapping: Bool
 
@@ -11,6 +12,17 @@ struct HandsFreeToolbarControl: View {
     private let activeEmerald = Color(red: 0.15, green: 0.68, blue: 0.43)
     private let warningAmber = Color(red: 0.88, green: 0.60, blue: 0.15)
     private let errorCoral = Color(red: 0.90, green: 0.29, blue: 0.27)
+
+    private var selectedSourceMode: HandsFreeSourceMode {
+        HandsFreeSourceMode(rawValue: sourceModeRaw) ?? .auto
+    }
+
+    private var sourceModeBinding: Binding<HandsFreeSourceMode> {
+        Binding(
+            get: { selectedSourceMode },
+            set: { sourceModeRaw = $0.rawValue }
+        )
+    }
 
     private var selectedSensitivity: HeadGestureSensitivity {
         HeadGestureSensitivity(rawValue: sensitivityRaw) ?? .balanced
@@ -40,6 +52,12 @@ struct HandsFreeToolbarControl: View {
                             }
                         }
 
+                    if headPoseService.isEnabled && headPoseService.activeSource != .none {
+                        Image(systemName: headPoseService.activeSource == .airPods ? "airpodspro" : "camera")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(sourceIconColor)
+                    }
+
                     Text("Hands-Free")
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(headPoseService.isEnabled ? .primary : .secondary)
@@ -50,7 +68,7 @@ struct HandsFreeToolbarControl: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help(headPoseService.isEnabled ? "Turn off Hands-Free head gestures" : "Enable Hands-Free head gestures (camera on-device only)")
+            .help(headPoseService.isEnabled ? "Turn off Hands-Free head gestures" : "Enable Hands-Free head gestures (AirPods or Camera, on-device only)")
 
             Rectangle()
                 .fill(Color.primary.opacity(0.10))
@@ -68,7 +86,7 @@ struct HandsFreeToolbarControl: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help("Hands-Free sensitivity & mapping settings")
+            .help("Hands-Free source, sensitivity & mapping settings")
             .popover(isPresented: $showPopover, arrowEdge: .bottom) {
                 settingsPopover
             }
@@ -93,6 +111,31 @@ struct HandsFreeToolbarControl: View {
                     .font(.caption.weight(.medium))
                     .foregroundStyle(popoverStateColor)
             }
+
+            VStack(alignment: .leading, spacing: 7) {
+                Text("Tracking Source")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+
+                Picker("Tracking Source", selection: sourceModeBinding) {
+                    ForEach(HandsFreeSourceMode.allCases) { mode in
+                        Text(mode.shortTitle).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+
+                HStack(spacing: 5) {
+                    Image(systemName: sourceStatusSymbol)
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(sourceStatusColor)
+                    Text(sourceStatusLine)
+                        .font(.caption2)
+                        .foregroundStyle(sourceStatusColor)
+                }
+            }
+
+            Divider()
 
             VStack(alignment: .leading, spacing: 7) {
                 Text("Sensitivity")
@@ -128,18 +171,29 @@ struct HandsFreeToolbarControl: View {
             if headPoseService.status == .permissionDenied {
                 Divider()
 
+                let isAirPodsMode = headPoseService.activeSource == .airPods || selectedSourceMode == .airPodsOnly
                 VStack(alignment: .leading, spacing: 8) {
-                    Label("Camera access denied", systemImage: "exclamationmark.triangle.fill")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(errorCoral)
+                    Label(
+                        isAirPodsMode ? "Motion access denied" : "Camera access denied",
+                        systemImage: "exclamationmark.triangle.fill"
+                    )
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(errorCoral)
 
-                    Text("Allow camera access in System Settings → Privacy & Security → Camera.")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Text(
+                        isAirPodsMode
+                            ? "Allow Motion & Fitness access in System Settings → Privacy & Security."
+                            : "Allow camera access in System Settings → Privacy & Security → Camera."
+                    )
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
 
                     Button("Open Privacy Settings") {
-                        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera") {
+                        let settingsURLString = isAirPodsMode
+                            ? "x-apple.systempreferences:com.apple.preference.security?Privacy_Motion"
+                            : "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera"
+                        if let url = URL(string: settingsURLString) {
                             NSWorkspace.shared.open(url)
                         }
                     }
@@ -149,13 +203,77 @@ struct HandsFreeToolbarControl: View {
             } else if headPoseService.status == .cameraUnavailable {
                 Divider()
 
-                Label("No camera available on this Mac", systemImage: "video.slash")
-                    .font(.caption)
-                    .foregroundStyle(errorCoral)
+                let isAirPodsMode = headPoseService.activeSource == .airPods || selectedSourceMode == .airPodsOnly
+                Label(
+                    isAirPodsMode ? "Spatial AirPods motion unavailable" : "No camera available on this Mac",
+                    systemImage: isAirPodsMode ? "airpodspro" : "video.slash"
+                )
+                .font(.caption)
+                .foregroundStyle(errorCoral)
             }
         }
         .padding(14)
-        .frame(width: 268)
+        .frame(width: 280)
+    }
+
+    private var sourceStatusSymbol: String {
+        if headPoseService.activeSource == .airPods {
+            return "airpodspro"
+        }
+        if headPoseService.activeSource == .camera {
+            return "camera"
+        }
+        return selectedSourceMode == .cameraOnly ? "camera" : "airpodspro"
+    }
+
+    private var sourceStatusColor: Color {
+        if headPoseService.activeSource == .airPods && headPoseService.isAirPodsConnected && !headPoseService.isPaused {
+            return activeEmerald
+        }
+        return .secondary
+    }
+
+    private var sourceStatusLine: String {
+        if headPoseService.isEnabled {
+            switch headPoseService.activeSource {
+            case .airPods:
+                if headPoseService.isAirPodsConnected {
+                    return headPoseService.isPaused ? "AirPods Connected · Paused" : "AirPods Connected · Gyro Active"
+                }
+                return "Connect Spatial AirPods"
+            case .camera:
+                if selectedSourceMode == .auto {
+                    return "Using FaceTime Camera · Connect AirPods for gyro"
+                }
+                return "Using FaceTime Camera"
+            case .none:
+                break
+            }
+        }
+
+        switch selectedSourceMode {
+        case .auto:
+            return headPoseService.isAirPodsConnected
+                ? "AirPods Connected · Gyro ready"
+                : "Auto · Uses AirPods when connected, else Camera"
+        case .airPodsOnly:
+            return headPoseService.isAirPodsConnected
+                ? "AirPods Connected · Gyro ready"
+                : "Connect Spatial AirPods"
+        case .cameraOnly:
+            return "Uses FaceTime Camera"
+        }
+    }
+
+    private var sourceIconColor: Color {
+        switch headPoseService.status {
+        case .tracking where !headPoseService.isPaused:
+            return .primary
+        case .permissionDenied, .cameraUnavailable:
+            return errorCoral
+        default:
+            return .secondary
+        }
     }
 
     private var popoverStateText: String {
@@ -233,10 +351,20 @@ struct HandsFreeDeckBanner: View {
     let liveTilt: CGPoint
     let invertMapping: Bool
     let isPaused: Bool
+    var activeSource: ActiveTrackingSource = .none
+
+    @Environment(HeadPoseCaptureService.self) private var envHeadPoseService: HeadPoseCaptureService?
 
     private let activeEmerald = Color(red: 0.15, green: 0.68, blue: 0.43)
     private let warningAmber = Color(red: 0.88, green: 0.60, blue: 0.15)
     private let errorCoral = Color(red: 0.90, green: 0.29, blue: 0.27)
+
+    private var resolvedSource: ActiveTrackingSource {
+        if activeSource != .none {
+            return activeSource
+        }
+        return envHeadPoseService?.activeSource ?? .none
+    }
 
     private var promptText: String {
         if invertMapping {
@@ -253,17 +381,23 @@ struct HandsFreeDeckBanner: View {
     }
 
     private var inlineStatus: (text: String, color: Color)? {
+        let isAirPods = resolvedSource == .airPods
         switch status {
         case .calibrating:
             return ("Centering pose…", warningAmber)
         case .pausedLookingAway:
             return ("Paused — looking away", warningAmber)
         case .noFace:
-            return ("No face detected", warningAmber)
+            return (isAirPods ? "Connect Spatial AirPods" : "No face detected", warningAmber)
         case .permissionDenied:
-            return ("Camera permission denied in System Settings", errorCoral)
+            return (
+                isAirPods
+                    ? "Motion permission denied in System Settings"
+                    : "Camera permission denied in System Settings",
+                errorCoral
+            )
         case .cameraUnavailable:
-            return ("Camera unavailable", errorCoral)
+            return (isAirPods ? "Headphone motion unavailable" : "Camera unavailable", errorCoral)
         case .tracking:
             return isPaused ? ("Paused", .secondary) : nil
         case .inactive:
@@ -284,7 +418,7 @@ struct HandsFreeDeckBanner: View {
 
     var body: some View {
         VStack(spacing: 3) {
-            HStack(spacing: 9) {
+            HStack(spacing: 8) {
                 ZStack {
                     Circle()
                         .fill(Color.primary.opacity(0.05))
@@ -305,12 +439,35 @@ struct HandsFreeDeckBanner: View {
                         .animation(.interpolatingSpring(stiffness: 260, damping: 24), value: liveTilt)
                 }
 
+                if resolvedSource != .none {
+                    HStack(spacing: 4) {
+                        Image(systemName: resolvedSource.symbolName)
+                            .font(.system(size: 10, weight: .semibold))
+                        Text(resolvedSource.label)
+                            .font(.system(size: 10, weight: .semibold))
+                    }
+                    .foregroundStyle(resolvedSource == .airPods ? activeEmerald : .secondary)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(
+                        resolvedSource == .airPods ? activeEmerald.opacity(0.11) : Color.primary.opacity(0.06),
+                        in: Capsule()
+                    )
+                    .overlay {
+                        Capsule()
+                            .strokeBorder(
+                                resolvedSource == .airPods ? activeEmerald.opacity(0.25) : Color.primary.opacity(0.08),
+                                lineWidth: 1
+                            )
+                    }
+                }
+
                 Text(promptText)
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.primary.opacity(0.85))
                     .lineLimit(1)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 11)
             .padding(.vertical, 5)
             .background(.regularMaterial, in: Capsule())
             .overlay {

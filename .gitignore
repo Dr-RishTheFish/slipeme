@@ -18,6 +18,9 @@ xcuserdata/
 *.xccheckout
 *.xcscmblueprint
 
+# Separate iPhone Subproject Repo
+Slipeme-iOS/
+
 # macOS & Editor Metadata
 .DS_Store
 ._*

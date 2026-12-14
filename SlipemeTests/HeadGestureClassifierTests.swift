@@ -298,4 +298,56 @@ struct HeadGestureClassifierTests {
 
         #expect(events.isEmpty)
     }
+
+    @Test("HandsFreeSourceMode and resolveActiveSource prefer AirPods in auto when connected and fall back to camera")
+    func handsFreeSourceResolutionAndMetadata() {
+        #expect(HandsFreeSourceMode.auto.title == "Auto (AirPods → Camera)")
+        #expect(HandsFreeSourceMode.auto.shortTitle == "Auto")
+        #expect(HandsFreeSourceMode.airPodsOnly.shortTitle == "AirPods")
+        #expect(HandsFreeSourceMode.cameraOnly.shortTitle == "Camera")
+
+        #expect(ActiveTrackingSource.airPods.label == "AirPods")
+        #expect(ActiveTrackingSource.airPods.symbolName == "airpodspro")
+        #expect(ActiveTrackingSource.camera.label == "Camera")
+        #expect(ActiveTrackingSource.camera.symbolName == "camera")
+
+        // Auto prefers AirPods when available & connected, otherwise falls back to Camera
+        #expect(
+            HeadPoseCaptureService.resolveActiveSource(
+                mode: .auto,
+                airPodsConnected: true,
+                airPodsAvailable: true
+            ) == .airPods
+        )
+        #expect(
+            HeadPoseCaptureService.resolveActiveSource(
+                mode: .auto,
+                airPodsConnected: false,
+                airPodsAvailable: true
+            ) == .camera
+        )
+        #expect(
+            HeadPoseCaptureService.resolveActiveSource(
+                mode: .auto,
+                airPodsConnected: true,
+                airPodsAvailable: false
+            ) == .camera
+        )
+
+        // Explicit modes ignore connection status
+        #expect(
+            HeadPoseCaptureService.resolveActiveSource(
+                mode: .airPodsOnly,
+                airPodsConnected: false,
+                airPodsAvailable: false
+            ) == .airPods
+        )
+        #expect(
+            HeadPoseCaptureService.resolveActiveSource(
+                mode: .cameraOnly,
+                airPodsConnected: true,
+                airPodsAvailable: true
+            ) == .camera
+        )
+    }
 }

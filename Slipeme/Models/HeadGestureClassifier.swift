@@ -29,6 +29,77 @@ public enum HeadGestureEvent: String, Sendable, Equatable {
     case shakeNo
 }
 
+/// User-selectable head-tracking input preference.
+public enum HandsFreeSourceMode: String, CaseIterable, Identifiable, Sendable {
+    case auto
+    case airPodsOnly
+    case cameraOnly
+
+    public var id: String { rawValue }
+
+    public var title: String {
+        switch self {
+        case .auto:
+            return "Auto (AirPods → Camera)"
+        case .airPodsOnly:
+            return "AirPods Only"
+        case .cameraOnly:
+            return "Camera Only"
+        }
+    }
+
+    public var shortTitle: String {
+        switch self {
+        case .auto:
+            return "Auto"
+        case .airPodsOnly:
+            return "AirPods"
+        case .cameraOnly:
+            return "Camera"
+        }
+    }
+
+    public var symbolName: String {
+        switch self {
+        case .auto:
+            return "airpodspro"
+        case .airPodsOnly:
+            return "airpodspro"
+        case .cameraOnly:
+            return "camera"
+        }
+    }
+}
+
+/// Currently active head-tracking hardware pipeline.
+public enum ActiveTrackingSource: String, Sendable, Equatable {
+    case none
+    case airPods
+    case camera
+
+    public var label: String {
+        switch self {
+        case .none:
+            return "Off"
+        case .airPods:
+            return "AirPods"
+        case .camera:
+            return "Camera"
+        }
+    }
+
+    public var symbolName: String {
+        switch self {
+        case .none:
+            return "circle.slash"
+        case .airPods:
+            return "airpodspro"
+        case .camera:
+            return "camera"
+        }
+    }
+}
+
 /// Sensitivity presets tuning angle thresholds, sliding windows, and cooldown durations.
 public enum HeadGestureSensitivity: String, CaseIterable, Identifiable, Sendable {
     case responsive

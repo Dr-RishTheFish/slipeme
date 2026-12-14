@@ -1,35 +1,43 @@
 import AVFoundation
 import CoreGraphics
+import CoreMotion
 import Foundation
 import Observation
 import Vision
 
-/// Manages on-device camera capture and Vision face-pose detection for Hands-Free Head Gesture Mode.
+/// Manages on-device AirPods CoreMotion and FaceTime camera Vision head-gesture tracking.
 @MainActor
 @Observable
 final class HeadPoseCaptureService {
     var isEnabled: Bool = false
     var isPaused: Bool = false
     var status: HeadPoseStatus = .inactive
+    var sourceMode: HandsFreeSourceMode = .auto
+    var activeSource: ActiveTrackingSource = .none
+    var isAirPodsConnected: Bool = false
     var sensitivity: HeadGestureSensitivity = .balanced {
         didSet {
-            worker.setSensitivity(sensitivity)
+            cameraWorker.setSensitivity(sensitivity)
+            airPodsWorker.setSensitivity(sensitivity)
         }
     }
     var invertMapping: Bool = false
     var liveTilt: CGPoint = .zero
     var onGesture: ((HeadGestureEvent) -> Void)?
 
-    private let worker: CameraCaptureWorker
+    private let cameraWorker: CameraCaptureWorker
+    private let airPodsWorker: AirPodsMotionWorker
     private var authorizationTask: Task<Void, Never>?
 
     init() {
-        self.worker = CameraCaptureWorker(sensitivity: .balanced)
-        self.worker.setCallbacks(
+        self.cameraWorker = CameraCaptureWorker(sensitivity: .balanced)
+        self.airPodsWorker = AirPodsMotionWorker(sensitivity: .balanced)
+
+        self.cameraWorker.setCallbacks(
             onOutput: { [weak self] output in
                 DispatchQueue.main.async {
                     MainActor.assumeIsolated {
-                        self?.handleClassifierOutput(output)
+                        self?.handleCameraOutput(output)
                     }
                 }
             },
@@ -41,10 +49,63 @@ final class HeadPoseCaptureService {
                 }
             }
         )
+
+        self.airPodsWorker.setCallbacks(
+            onConnectionChanged: { [weak self] connected in
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        self?.handleAirPodsConnectionChanged(connected)
+                    }
+                }
+            },
+            onOutput: { [weak self] output in
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        self?.handleAirPodsOutput(output)
+                    }
+                }
+            },
+            onPermissionDenied: { [weak self] in
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        self?.handleAirPodsPermissionDenied()
+                    }
+                }
+            }
+        )
     }
 
     deinit {
-        worker.stop()
+        cameraWorker.stop()
+        airPodsWorker.stopAll()
+    }
+
+    /// Resolves which tracking source should be active given preference and AirPods availability.
+    nonisolated static func resolveActiveSource(
+        mode: HandsFreeSourceMode,
+        airPodsConnected: Bool,
+        airPodsAvailable: Bool
+    ) -> ActiveTrackingSource {
+        switch mode {
+        case .auto:
+            return (airPodsAvailable && airPodsConnected) ? .airPods : .camera
+        case .airPodsOnly:
+            return .airPods
+        case .cameraOnly:
+            return .camera
+        }
+    }
+
+    /// Computes relative `(yaw, pitch)` in radians from a reference neutral attitude without mutating inputs.
+    nonisolated static func relativeAngles(
+        current: CMAttitude,
+        reference: CMAttitude
+    ) -> (yaw: Double, pitch: Double) {
+        guard let relative = current.copy() as? CMAttitude else {
+            return (current.yaw - reference.yaw, current.pitch - reference.pitch)
+        }
+        relative.multiply(byInverseOf: reference)
+        return (yaw: relative.yaw, pitch: relative.pitch)
     }
 
     func setEnabled(_ enabled: Bool) {
@@ -59,19 +120,151 @@ final class HeadPoseCaptureService {
 
         isEnabled = true
         authorizationTask?.cancel()
+        authorizationTask = nil
 
+        if sourceMode != .cameraOnly && airPodsWorker.isDeviceMotionAvailable {
+            airPodsWorker.startConnectionMonitoring()
+        } else {
+            airPodsWorker.stopConnectionMonitoring()
+            isAirPodsConnected = false
+        }
+
+        activateResolvedSource()
+    }
+
+    func setSourceMode(_ mode: HandsFreeSourceMode) {
+        guard sourceMode != mode else { return }
+        sourceMode = mode
+
+        guard isEnabled else { return }
+
+        if mode == .cameraOnly {
+            airPodsWorker.stopAll()
+            isAirPodsConnected = false
+        } else if airPodsWorker.isDeviceMotionAvailable {
+            airPodsWorker.startConnectionMonitoring()
+        }
+
+        activateResolvedSource()
+    }
+
+    func setPaused(_ paused: Bool) {
+        guard isPaused != paused else { return }
+        isPaused = paused
+
+        guard isEnabled else { return }
+        cameraWorker.setPaused(paused)
+        airPodsWorker.setPaused(paused)
+
+        if paused {
+            liveTilt = .zero
+            if status != .permissionDenied && status != .cameraUnavailable {
+                status = .inactive
+            }
+        } else {
+            activateResolvedSource()
+        }
+    }
+
+    func stop() {
+        authorizationTask?.cancel()
+        authorizationTask = nil
+        isEnabled = false
+        activeSource = .none
+        isAirPodsConnected = false
+        status = .inactive
+        liveTilt = .zero
+        cameraWorker.stop()
+        airPodsWorker.stopAll()
+    }
+
+    // MARK: - Source Switching & Lifecycle
+
+    private func activateResolvedSource() {
+        guard isEnabled else { return }
+
+        let target = Self.resolveActiveSource(
+            mode: sourceMode,
+            airPodsConnected: isAirPodsConnected,
+            airPodsAvailable: airPodsWorker.isDeviceMotionAvailable
+        )
+        activeSource = target
+
+        switch target {
+        case .airPods:
+            authorizationTask?.cancel()
+            authorizationTask = nil
+            cameraWorker.stop()
+            startAirPodsPipeline()
+
+        case .camera:
+            airPodsWorker.stopMotionUpdates()
+            startCameraPipelineWithAuthorization()
+
+        case .none:
+            cameraWorker.stop()
+            airPodsWorker.stopMotionUpdates()
+            status = .inactive
+            liveTilt = .zero
+        }
+    }
+
+    private func startAirPodsPipeline() {
+        let motionAuth = CMHeadphoneMotionManager.authorizationStatus()
+        if motionAuth == .denied || motionAuth == .restricted {
+            airPodsWorker.stopMotionUpdates()
+            if sourceMode == .auto {
+                activeSource = .camera
+                startCameraPipelineWithAuthorization()
+            } else {
+                status = .permissionDenied
+                liveTilt = .zero
+            }
+            return
+        }
+
+        guard airPodsWorker.isDeviceMotionAvailable else {
+            airPodsWorker.stopMotionUpdates()
+            if sourceMode == .auto {
+                activeSource = .camera
+                startCameraPipelineWithAuthorization()
+            } else {
+                status = .cameraUnavailable
+                liveTilt = .zero
+            }
+            return
+        }
+
+        airPodsWorker.setSensitivity(sensitivity)
+        airPodsWorker.setPaused(isPaused)
+        liveTilt = .zero
+
+        if isPaused {
+            status = .inactive
+        } else if isAirPodsConnected {
+            status = .calibrating
+            airPodsWorker.startMotionUpdates()
+        } else {
+            // Waiting for AirPods connection in .airPodsOnly mode.
+            status = .noFace
+            airPodsWorker.startMotionUpdates()
+        }
+    }
+
+    private func startCameraPipelineWithAuthorization() {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
-            startCapturePipeline()
+            startCameraPipeline()
 
         case .notDetermined:
             status = isPaused ? .inactive : .calibrating
             liveTilt = .zero
+            authorizationTask?.cancel()
             authorizationTask = Task { [weak self] in
                 let granted = await AVCaptureDevice.requestAccess(for: .video)
-                guard let self, !Task.isCancelled, self.isEnabled else { return }
+                guard let self, !Task.isCancelled, self.isEnabled, self.activeSource == .camera else { return }
                 if granted {
-                    self.startCapturePipeline()
+                    self.startCameraPipeline()
                 } else {
                     self.status = .permissionDenied
                     self.liveTilt = .zero
@@ -88,48 +281,46 @@ final class HeadPoseCaptureService {
         }
     }
 
-    func setPaused(_ paused: Bool) {
-        guard isPaused != paused else { return }
-        isPaused = paused
+    private func startCameraPipeline() {
+        status = isPaused ? .inactive : .calibrating
+        liveTilt = .zero
+        cameraWorker.setSensitivity(sensitivity)
+        cameraWorker.setPaused(isPaused)
+        cameraWorker.start()
+    }
 
+    // MARK: - Output Handlers
+
+    private func handleAirPodsConnectionChanged(_ connected: Bool) {
+        isAirPodsConnected = connected
         guard isEnabled else { return }
-        worker.setPaused(paused)
+        activateResolvedSource()
+    }
 
-        if paused {
+    private func handleAirPodsOutput(_ output: HeadGestureClassifierOutput) {
+        guard isEnabled, !isPaused, activeSource == .airPods else { return }
+        applyClassifierOutput(output)
+    }
+
+    private func handleAirPodsPermissionDenied() {
+        guard isEnabled, activeSource == .airPods else { return }
+        if sourceMode == .auto {
+            activateResolvedSource()
+        } else {
+            status = .permissionDenied
             liveTilt = .zero
-            if status != .permissionDenied && status != .cameraUnavailable {
-                status = .inactive
-            }
-        } else if status != .permissionDenied && status != .cameraUnavailable {
-            status = .calibrating
         }
     }
 
-    func stop() {
-        authorizationTask?.cancel()
-        authorizationTask = nil
-        isEnabled = false
-        status = .inactive
-        liveTilt = .zero
-        worker.stop()
-    }
-
-    // MARK: - Private
-
-    private func startCapturePipeline() {
-        status = isPaused ? .inactive : .calibrating
-        liveTilt = .zero
-        worker.setSensitivity(sensitivity)
-        worker.setPaused(isPaused)
-        worker.start()
-    }
-
-    private func handleClassifierOutput(_ output: HeadGestureClassifierOutput) {
-        guard isEnabled, !isPaused else { return }
+    private func handleCameraOutput(_ output: HeadGestureClassifierOutput) {
+        guard isEnabled, !isPaused, activeSource == .camera else { return }
         if status == .permissionDenied || status == .cameraUnavailable {
             return
         }
+        applyClassifierOutput(output)
+    }
 
+    private func applyClassifierOutput(_ output: HeadGestureClassifierOutput) {
         status = output.status
         switch output.status {
         case .tracking(let dx, let dy):
@@ -148,9 +339,190 @@ final class HeadPoseCaptureService {
     }
 
     private func handleCameraUnavailable() {
-        guard isEnabled else { return }
+        guard isEnabled, activeSource == .camera else { return }
         status = .cameraUnavailable
         liveTilt = .zero
+    }
+}
+
+// MARK: - AirPods CoreMotion Worker
+
+private final class AirPodsMotionWorker: NSObject, CMHeadphoneMotionManagerDelegate, @unchecked Sendable {
+    private let manager = CMHeadphoneMotionManager()
+    private let motionQueue: OperationQueue = {
+        let queue = OperationQueue()
+        queue.name = "com.slipeme.headpose.airpods"
+        queue.maxConcurrentOperationCount = 1
+        queue.qualityOfService = .userInitiated
+        return queue
+    }()
+    private let stateLock = NSLock()
+
+    private var classifier: HeadGestureClassifier
+    private var startingPose: CMAttitude?
+    private var isActive = false
+    private var isPaused = false
+    private var isMonitoringConnection = false
+
+    private var onConnectionChanged: (@Sendable (Bool) -> Void)?
+    private var onOutput: (@Sendable (HeadGestureClassifierOutput) -> Void)?
+    private var onPermissionDenied: (@Sendable () -> Void)?
+
+    var isDeviceMotionAvailable: Bool {
+        manager.isDeviceMotionAvailable
+    }
+
+    init(sensitivity: HeadGestureSensitivity) {
+        self.classifier = HeadGestureClassifier(sensitivity: sensitivity)
+        super.init()
+        self.manager.delegate = self
+    }
+
+    func setCallbacks(
+        onConnectionChanged: @escaping @Sendable (Bool) -> Void,
+        onOutput: @escaping @Sendable (HeadGestureClassifierOutput) -> Void,
+        onPermissionDenied: @escaping @Sendable () -> Void
+    ) {
+        stateLock.withLock {
+            self.onConnectionChanged = onConnectionChanged
+            self.onOutput = onOutput
+            self.onPermissionDenied = onPermissionDenied
+        }
+    }
+
+    func startConnectionMonitoring() {
+        guard manager.isDeviceMotionAvailable else { return }
+        let shouldStart = stateLock.withLock { () -> Bool in
+            guard !isMonitoringConnection else { return false }
+            isMonitoringConnection = true
+            return true
+        }
+        if shouldStart {
+            manager.startConnectionStatusUpdates()
+        }
+    }
+
+    func stopConnectionMonitoring() {
+        let shouldStop = stateLock.withLock { () -> Bool in
+            guard isMonitoringConnection else { return false }
+            isMonitoringConnection = false
+            return true
+        }
+        if shouldStop {
+            manager.stopConnectionStatusUpdates()
+        }
+    }
+
+    func startMotionUpdates() {
+        guard manager.isDeviceMotionAvailable else { return }
+        stateLock.withLock {
+            isActive = true
+            startingPose = nil
+            classifier.reset()
+        }
+        if !manager.isDeviceMotionActive {
+            manager.startDeviceMotionUpdates(to: motionQueue) { [weak self] motion, error in
+                self?.handleMotionSample(motion, error: error)
+            }
+        }
+    }
+
+    func stopMotionUpdates() {
+        stateLock.withLock {
+            isActive = false
+            startingPose = nil
+            classifier.reset()
+        }
+        if manager.isDeviceMotionActive {
+            manager.stopDeviceMotionUpdates()
+        }
+    }
+
+    func stopAll() {
+        stopMotionUpdates()
+        stopConnectionMonitoring()
+    }
+
+    func setPaused(_ paused: Bool) {
+        stateLock.withLock {
+            isPaused = paused
+            startingPose = nil
+            classifier.reset()
+        }
+    }
+
+    func setSensitivity(_ sensitivity: HeadGestureSensitivity) {
+        stateLock.withLock {
+            classifier.sensitivity = sensitivity
+        }
+    }
+
+    // MARK: - CMHeadphoneMotionManagerDelegate
+
+    func headphoneMotionManagerDidConnect(_ manager: CMHeadphoneMotionManager) {
+        let handler = stateLock.withLock { () -> (@Sendable (Bool) -> Void)? in
+            startingPose = nil
+            classifier.reset()
+            return onConnectionChanged
+        }
+        handler?(true)
+    }
+
+    func headphoneMotionManagerDidDisconnect(_ manager: CMHeadphoneMotionManager) {
+        let handler = stateLock.withLock { () -> (@Sendable (Bool) -> Void)? in
+            startingPose = nil
+            classifier.reset()
+            return onConnectionChanged
+        }
+        handler?(false)
+    }
+
+    // MARK: - Motion Processing
+
+    private func handleMotionSample(_ motion: CMDeviceMotion?, error: Error?) {
+        if let error {
+            let auth = CMHeadphoneMotionManager.authorizationStatus()
+            if auth == .denied || auth == .restricted || (error as NSError).code == 109 {
+                let handler = stateLock.withLock { () -> (@Sendable () -> Void)? in
+                    isActive = false
+                    return onPermissionDenied
+                }
+                handler?()
+            }
+            return
+        }
+
+        guard let motion else { return }
+
+        let result: (output: HeadGestureClassifierOutput, handler: (@Sendable (HeadGestureClassifierOutput) -> Void)?)? = stateLock.withLock {
+            guard isActive, !isPaused else { return nil }
+
+            let referencePose: CMAttitude
+            if let existing = startingPose {
+                referencePose = existing
+            } else {
+                let copied = (motion.attitude.copy() as? CMAttitude) ?? motion.attitude
+                startingPose = copied
+                referencePose = copied
+            }
+
+            let angles = HeadPoseCaptureService.relativeAngles(
+                current: motion.attitude,
+                reference: referencePose
+            )
+            let sample = HeadPoseSample(
+                timestamp: motion.timestamp,
+                yaw: angles.yaw,
+                pitch: angles.pitch,
+                confidence: 1.0,
+                boundingArea: 1.0
+            )
+            return (classifier.process(sample), onOutput)
+        }
+
+        if let result {
+            result.handler?(result.output)
+        }
     }
 }
 

@@ -48,10 +48,15 @@ struct VisualEffectBackground: NSViewRepresentable {
 struct ContentView: View {
     @Bindable var viewModel: DeckViewModel
     @State private var headPoseService = HeadPoseCaptureService()
+    @AppStorage("handsFreeSourceMode") private var handsFreeSourceModeRaw: String = HandsFreeSourceMode.auto.rawValue
     @AppStorage("handsFreeSensitivity") private var handsFreeSensitivityRaw: String = HeadGestureSensitivity.balanced.rawValue
     @AppStorage("handsFreeInvertMapping") private var handsFreeInvertMapping: Bool = false
     @State private var isAppActive: Bool = NSApp.isActive
     @State private var isDropTargeted = false
+
+    private var selectedSourceMode: HandsFreeSourceMode {
+        HandsFreeSourceMode(rawValue: handsFreeSourceModeRaw) ?? .auto
+    }
 
     private var selectedSensitivity: HeadGestureSensitivity {
         HeadGestureSensitivity(rawValue: handsFreeSensitivityRaw) ?? .balanced
@@ -109,6 +114,7 @@ struct ContentView: View {
 
                 mainStage
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .environment(headPoseService)
             }
         }
         .frame(minWidth: 820, minHeight: 620)
@@ -130,6 +136,9 @@ struct ContentView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
             isAppActive = false
+        }
+        .onChange(of: handsFreeSourceModeRaw) { _, _ in
+            headPoseService.setSourceMode(selectedSourceMode)
         }
         .onChange(of: handsFreeSensitivityRaw) { _, _ in
             headPoseService.sensitivity = selectedSensitivity
@@ -186,6 +195,7 @@ struct ContentView: View {
             HStack(spacing: 8) {
                 HandsFreeToolbarControl(
                     headPoseService: headPoseService,
+                    sourceModeRaw: $handsFreeSourceModeRaw,
                     sensitivityRaw: $handsFreeSensitivityRaw,
                     invertMapping: $handsFreeInvertMapping
                 )
@@ -451,6 +461,7 @@ struct ContentView: View {
     }
 
     private func syncHandsFreeConfiguration() {
+        headPoseService.setSourceMode(selectedSourceMode)
         headPoseService.sensitivity = selectedSensitivity
         headPoseService.invertMapping = handsFreeInvertMapping
         headPoseService.setPaused(shouldPauseHandsFree)

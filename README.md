@@ -10,7 +10,8 @@
 
 [![Platform: macOS 15+](https://img.shields.io/badge/macOS-15.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://github.com/Dr-RishTheFish/slipeme)
 [![Swift 6](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org)
-[![Tests: 22 Passing](https://img.shields.io/badge/Tests-22%20Passing-16A34A?style=flat-square)](#running-tests)
+[![Tests: 23 Passing](https://img.shields.io/badge/Tests-23%20Passing-16A34A?style=flat-square)](#running-tests)
+[![iOS Sibling](https://img.shields.io/badge/iPhone-Slipeme--iOS-0A84FF?style=flat-square&logo=apple&logoColor=white)](https://github.com/Dr-RishTheFish/slipeme-ios)
 [![License: MIT](https://img.shields.io/badge/License-MIT-374151?style=flat-square)](LICENSE)
 
 </div>
@@ -29,7 +30,7 @@ Your `Downloads` folder shouldn't look like a digital landfill. **Slipeme** is a
 - **Safe Trash Queue & Session Memory** — Swiped-left files wait in a reviewable **Trash Queue** until you click **Move X Items to Trash**. Kept files are remembered per folder across sessions (unless modified) so you never re-triage the same keepers.
 - **Inline Previews (`PDFKit` + `AVFoundation` + `QuickLook`)** — Flip PDF pages (`< 1 / N >`), scrub video/audio clips right on the card, peek inside directories (**Folder Peek**), press `Space` for full QuickLook, or press `R` to reveal in Finder.
 - **Reversible Quick Move (`M` / `↓`)** — File keepers straight into `Documents`, `Pictures`, `Desktop`, `Applications`, or your last 3 custom folders with `1`–`7` shortcuts and full `⌘Z` undo back to the original path.
-- **Hands-Free Head Gesture Mode** — Optional on-device `AVFoundation` + Apple `Vision` head tracking (**Nod Yes = Remove**, **Shake No = Keep**, or inverted) with `0.4s` calibration, look-away auto-pause, `250ms` preview flash, and zero webcam preview box.
+- **Hands-Free Head Gesture Mode (AirPods Gyro + Camera)** — Optional on-device `CoreMotion` (`CMHeadphoneMotionManager` for Spatial AirPods) + `AVFoundation`/`Vision` head tracking (**Nod Yes = Remove**, **Shake No = Keep**, or inverted). Automatically switches to AirPods gyro when connected (or falls back to FaceTime camera) with `0.4s` calibration, look-away auto-pause, `250ms` preview flash, and zero webcam preview box.
 
 ---
 
@@ -47,7 +48,7 @@ When an archive like `comparchfinalquestions.zip` sits alongside an already-extr
 
 ![Hands-Free head gesture status pill, inline media scrub, and Quick Move drawer](docs/images/handsfree-and-quickmove.jpg)
 
-Toggle **Hands-Free** in the toolbar to triage while leaning back: Slipeme locks onto the largest foreground face, auto-pauses if you look away (`> 35°`) or switch apps, flashes `NOD: REMOVE` or `SHAKE: KEEP` for `250ms` before animating the card away, and stops the camera immediately when toggled off.
+Toggle **Hands-Free** in the toolbar to triage while leaning back: in **Auto** mode, Slipeme uses **AirPods gyro (`CMHeadphoneMotionManager`)** whenever Spatial AirPods are connected and seamlessly falls back to FaceTime camera (`Vision`) tracking otherwise—locking onto the largest foreground face, auto-pausing if you look away (`> 35°`) or switch apps, flashing `NOD: REMOVE` or `SHAKE: KEEP` for `250ms`, and tearing down sensors immediately when toggled off.
 
 ---
 
@@ -95,7 +96,7 @@ open /Applications/Slipeme.app
 
 ### Running Tests
 
-Slipeme includes **22 Swift Testing unit tests** across 3 suites covering smart clutter ranking, duplicate/archive detection, session persistence, collision-safe `moveItem` + `⌘Z` undo, and `HeadGestureClassifier` signal processing:
+Slipeme includes **23 Swift Testing unit tests** across 3 suites covering smart clutter ranking, duplicate/archive detection, session persistence, collision-safe `moveItem` + `⌘Z` undo, AirPods/Camera source selection, and `HeadGestureClassifier` signal processing:
 
 ```bash
 xcodebuild -project Slipeme.xcodeproj \
@@ -119,7 +120,7 @@ Slipeme/
 │   ├── SmartDeckAnalyzer.swift       # Directory scan, duplicate/installer/archive/stale scoring
 │   ├── SessionStore.swift            # Thread-safe UserDefaults kept signatures & recent move folders
 │   ├── HeadGestureClassifier.swift   # Pure Swift 6 EMA + sliding-window nod/shake state machine
-│   └── HeadPoseCaptureService.swift  # AVFoundation (640x480) + Vision VNDetectFaceRectanglesRequest
+│   └── HeadPoseCaptureService.swift  # CoreMotion AirPods gyro + AVFoundation/Vision fallback
 ├── ViewModels/
 │   └── DeckViewModel.swift           # @Observable state, undo stack, Finder reveal, move & trash
 └── Views/
@@ -140,7 +141,7 @@ For contributors or AI agents working in the codebase, see [HANDOFF.md](HANDOFF.
 
 ## Privacy
 
-All scanning, thumbnail generation, PDF/media previews, and optional **Hands-Free** face-pose detection run **100% locally on-device**. Slipeme makes zero network calls, collects zero analytics, and never records or stores camera frames.
+All scanning, thumbnail generation, PDF/media previews, AirPods `CoreMotion` attitude tracking, and optional **Hands-Free** camera face-pose detection run **100% locally on-device**. Slipeme makes zero network calls, collects zero analytics, and never records or stores camera frames or motion data.
 
 ---
 
