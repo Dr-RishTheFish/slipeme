@@ -16,6 +16,7 @@
 		16968285EEACA6492432A654 /* QuickMoveDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737F7442B7997E0A0BE694D2 /* QuickMoveDrawer.swift */; };
 		16E41F35101F0C5913D8F90F /* SmartDeckAnalyzerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88564D584F24551F31437252 /* SmartDeckAnalyzerTests.swift */; };
 		388B183086EFB03F68E16619 /* HandsFreeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF0BF9E4184ED4AC230CA92 /* HandsFreeViews.swift */; };
+		4581F4EEFFBBF743286C650F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A3FF6A7FC0A395C06D50C84B /* PrivacyInfo.xcprivacy */; };
 		4EAFBEE6750DA582CD000CBC /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91FA342D2073F013CDC2CEA7 /* SessionStore.swift */; };
 		5C59A8318EC1569B59096965 /* InlinePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D26ED11494ADDB82B6E435A /* InlinePreviewView.swift */; };
 		85AA90698C648036989F487A /* FileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC2268B9015F26BFA505D78 /* FileItem.swift */; };
@@ -23,6 +24,7 @@
 		9497849BAAFB134D58E22426 /* HeadGestureClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9066E15C7FDCD189F490C6C /* HeadGestureClassifier.swift */; };
 		9586D138F9F4F883E8B1020B /* DeckViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DA1B2E2E2384CAF06DC1999 /* DeckViewModel.swift */; };
 		97E115D201FEE86F90D5610C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D31E55B5FB03FB90FED8280 /* Assets.xcassets */; };
+		9A166D128DEC52689BE79254 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = D1A5FA5F95D553C7DF1B22FD /* LICENSE */; };
 		AB66077E5C3982742D7F541D /* QuickLookHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B6ECDE911706D7D50459E8 /* QuickLookHelper.swift */; };
 		B9A9BCAD1D316E2EED2A2AFA /* SmartDeckAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4027C89FFC8DF2DC5AD221 /* SmartDeckAnalyzer.swift */; };
 		C3FF0B0F91FD348D9EA9169E /* SwipeDeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE2AFCEA323747DF3BA428F /* SwipeDeckView.swift */; };
@@ -55,10 +57,12 @@
 		943CA8DC5D72DCC915C1352F /* TrackpadSwipeHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadSwipeHelper.swift; sourceTree = "<group>"; };
 		96E5CA4BC81DB6564D8CACC8 /* TrashQueueSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashQueueSheet.swift; sourceTree = "<group>"; };
 		99B6ECDE911706D7D50459E8 /* QuickLookHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookHelper.swift; sourceTree = "<group>"; };
+		A3FF6A7FC0A395C06D50C84B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A41DEB16DFE4911912BC56AF /* HeadPoseCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadPoseCaptureService.swift; sourceTree = "<group>"; };
 		B0AAEA958A601D27D7A95945 /* Slipeme.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Slipeme.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B811F56A384EC5E140659A71 /* SlipemeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SlipemeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D15C9B6119A2A085A10CBD0E /* HeadGestureClassifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadGestureClassifierTests.swift; sourceTree = "<group>"; };
+		D1A5FA5F95D553C7DF1B22FD /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
 		DFC2268B9015F26BFA505D78 /* FileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileItem.swift; sourceTree = "<group>"; };
 		F9066E15C7FDCD189F490C6C /* HeadGestureClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadGestureClassifier.swift; sourceTree = "<group>"; };
 		FA4027C89FFC8DF2DC5AD221 /* SmartDeckAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartDeckAnalyzer.swift; sourceTree = "<group>"; };
@@ -79,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				8D31E55B5FB03FB90FED8280 /* Assets.xcassets */,
+				A3FF6A7FC0A395C06D50C84B /* PrivacyInfo.xcprivacy */,
 				2619ED9A3E04E4CB5FD37B1F /* SlipemeApp.swift */,
 				F03FED7B102E86399E523BB2 /* Models */,
 				738FAD9A1FB50669526EEAFD /* ViewModels */,
@@ -123,6 +128,7 @@
 		8BD592AFE1CF60AA59F16C5F = {
 			isa = PBXGroup;
 			children = (
+				D1A5FA5F95D553C7DF1B22FD /* LICENSE */,
 				41538C84B0FD4DA909E1A3E6 /* Slipeme */,
 				011C9289EBC7127E4E533C22 /* SlipemeTests */,
 				723ED7EDC36BD47BDF555827 /* Products */,
@@ -217,6 +223,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				97E115D201FEE86F90D5610C /* Assets.xcassets in Resources */,
+				9A166D128DEC52689BE79254 /* LICENSE in Resources */,
+				4581F4EEFFBBF743286C650F /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,8 +305,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Slipeme;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Slipeme uses your camera locally on-device to detect head nods and shakes in Hands-Free Mode. No video is ever recorded or stored.";
-				INFOPLIST_KEY_NSMotionUsageDescription = "Slipeme uses AirPods head-tracking motion locally on-device in Hands-Free Mode. No motion data is ever stored or shared.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Slipeme analyzes face landmarks on this device to detect nods and shakes in Hands-Free mode. Video is not saved. Calibration saves gesture thresholds and a date.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Slipeme uses AirPods motion on this device to detect nods and shakes. Calibration saves thresholds and a date, not raw samples.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -338,8 +346,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Slipeme;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Slipeme uses your camera locally on-device to detect head nods and shakes in Hands-Free Mode. No video is ever recorded or stored.";
-				INFOPLIST_KEY_NSMotionUsageDescription = "Slipeme uses AirPods head-tracking motion locally on-device in Hands-Free Mode. No motion data is ever stored or shared.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Slipeme analyzes face landmarks on this device to detect nods and shakes in Hands-Free mode. Video is not saved. Calibration saves gesture thresholds and a date.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Slipeme uses AirPods motion on this device to detect nods and shakes. Calibration saves thresholds and a date, not raw samples.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

@@ -119,7 +119,7 @@ stack.onpointerup = stack.onlostpointercapture = (event) => {
 };
 document.addEventListener("keydown", (event) => {
   if (
-    dialog.open ||
+    $("dialog[open]") ||
     event.repeat ||
     event.altKey ||
     event.metaKey ||

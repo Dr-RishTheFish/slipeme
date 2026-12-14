@@ -337,12 +337,21 @@ function stopCamera(message) {
 }
 live.onclick = () => toggleCamera(true);
 cameraButton.onclick = () => toggleCamera(false);
-async function toggleCamera(hero) {
+function toggleCamera(hero) {
   if (session) {
     const same = session.hero === hero;
     stopCamera();
     if (same) return;
   }
+  const consent = $("#consent");
+  // Escape leaves returnValue unchanged, so reset it before every session.
+  consent.returnValue = "";
+  consent.onclose = () => {
+    if (consent.returnValue === "agree" && !document.hidden) startCamera(hero);
+  };
+  consent.showModal();
+}
+async function startCamera(hero) {
   const status = hero ? heroNote : feedback;
   const active = (session = { hero, status });
   active.observer = new IntersectionObserver(([entry]) => {

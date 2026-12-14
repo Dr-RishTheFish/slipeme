@@ -9,6 +9,8 @@ struct HandsFreeToolbarControl: View {
     @Binding var invertMapping: Bool
 
     @State private var showPopover = false
+    @State private var showConsent = false
+    @State private var calibrateOnStart = false
 
     private let activeEmerald = Color(red: 0.15, green: 0.68, blue: 0.43)
     private let warningAmber = Color(red: 0.88, green: 0.60, blue: 0.15)
@@ -39,7 +41,12 @@ struct HandsFreeToolbarControl: View {
     var body: some View {
         HStack(spacing: 0) {
             Button {
-                headPoseService.setEnabled(!headPoseService.isEnabled)
+                if headPoseService.isEnabled {
+                    headPoseService.stop()
+                } else {
+                    calibrateOnStart = false
+                    showConsent = true
+                }
             } label: {
                 HStack(spacing: 6) {
                     Circle()
@@ -100,10 +107,24 @@ struct HandsFreeToolbarControl: View {
             Capsule()
                 .strokeBorder(pillBorderColor, lineWidth: 1)
         }
+        .alert("Enable Hands-Free?", isPresented: $showConsent) {
+            Button("Cancel", role: .cancel) {}
+            Button("I agree") {
+                if calibrateOnStart {
+                    headPoseService.startGuidedCalibration()
+                } else {
+                    headPoseService.setEnabled(true)
+                }
+            }
+        } message: {
+            Text("Slipeme uses camera face landmarks or AirPods motion on this device to recognize nods and shakes until you turn Hands-Free off. Auto can switch to the camera. Keep others out of view. No video or raw samples are saved or shared. Calibration saves thresholds and a date until reset or replaced. Review the queue before confirming.")
+        }
     }
 
     private var settingsPopover: some View {
         VStack(alignment: .leading, spacing: 14) {
+            Link("Privacy, use & license ↗", destination: URL(string: "https://github.com/Dr-RishTheFish/slipeme/blob/main/PRIVACY.md")!)
+                .font(.caption)
             HStack {
                 Text("Hands-Free Controls")
                     .font(.subheadline.weight(.semibold))
@@ -185,7 +206,12 @@ struct HandsFreeToolbarControl: View {
                 HStack(spacing: 6) {
                     Button {
                         showPopover = false
-                        headPoseService.startGuidedCalibration()
+                        if headPoseService.isEnabled {
+                            headPoseService.startGuidedCalibration()
+                        } else {
+                            calibrateOnStart = true
+                            showConsent = true
+                        }
                     } label: {
                         Label("Calibrate…", systemImage: "scope")
                     }

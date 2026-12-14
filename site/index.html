@@ -6,7 +6,7 @@
     <title>Slipeme — Swipe away the clutter on Mac and iPhone</title>
     <meta
       name="description"
-      content="Sort photos and files with a swipe, preview what matters, and review your Trash Queue before anything moves. Try Slipeme’s interactive demo."
+      content="Sort photos and files with a swipe, preview what matters, and review your Trash Queue before confirming removals. Try Slipeme’s interactive demo."
     />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="style.css" />
@@ -34,7 +34,7 @@
         <div class="stage wrap">
           <div class="copy">
             <a href="#devices" class="pill platform"
-              ><img src="assets/Apple.svg" alt="" />For Mac &amp; iPhone</a
+              >For Mac &amp; iPhone</a
             >
             <h1>Swipe away<br />the <em>clutter.</em></h1>
             <p>
@@ -361,7 +361,7 @@
           <p>
             A left swipe adds the file to a review queue. You can undo the swipe
             or restore it from the queue. After confirmation, files go to the
-            Mac’s Trash.
+            Mac’s Trash. On iPhone, recovery depends on Photos or your file provider. Back up important items. Quick Move and album edits take effect separately.
           </p>
         </details>
         <details>
@@ -383,11 +383,28 @@
     <footer class="wrap">
       <a class="brand" href="#top"
         ><img src="assets/icon.png" alt="" />Slipeme</a
-      ><a href="https://github.com/Dr-RishTheFish/slipeme">View on GitHub ↗</a>
+      >
+      <div class="legal-links">
+        <a href="legal.html">Privacy &amp; use</a>
+        <a href="legal.html#licenses">Licenses &amp; credits</a>
+        <a href="https://github.com/Dr-RishTheFish/slipeme">GitHub ↗</a>
+      </div>
     </footer>
     <dialog aria-label="Slipeme product demo">
       <button aria-label="Close video">×</button
       ><video playsinline controls preload="none" src="assets/demo.mp4"></video>
+    </dialog>
+    <dialog id="consent" aria-labelledby="consent-title">
+      <form method="dialog">
+        <h2 id="consent-title">Try camera controls?</h2>
+        <p>For this session, Slipeme analyzes face landmarks on your device to detect nods and shakes. Keep others out of view. Video stays on your device. No recording or audio.</p>
+        <p>Google MediaPipe reports usage and performance metrics to Google to maintain and improve its tools. Choose manual controls to skip this. Stop camera ends tracking.</p>
+        <p><a href="legal.html">Privacy &amp; use</a> · <a href="https://policies.google.com/privacy">Google privacy policy</a></p>
+        <div>
+          <button class="pill" value="manual" autofocus>Use manual controls</button>
+          <button class="pill dark" value="agree">I agree &amp; continue</button>
+        </div>
+      </form>
     </dialog>
   </body>
 </html>

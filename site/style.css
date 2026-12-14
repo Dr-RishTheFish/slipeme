@@ -127,9 +127,6 @@ footer a:hover {
   height: 36px;
   background: #ffffff65;
 }
-.platform img {
-  width: 14px;
-}
 .dark {
   background: #101d30;
   color: white;
@@ -447,7 +444,7 @@ dialog video {
   max-height: 85vh;
   display: block;
 }
-dialog button {
+dialog > button {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -1433,4 +1430,67 @@ dialog button {
   #live-note {
     font-size: 12px;
   }
+}
+
+footer.wrap, .legal-links, #consent form > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+footer.wrap {
+  height: auto;
+  padding-block: 28px;
+}
+.legal-links {
+  font-size: 14px;
+}
+#consent {
+  width: min(92%, 490px);
+  padding: 26px;
+  background: white;
+  color: inherit;
+}
+#consent h2, .policy h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+#consent p, .policy p, .policy li {
+  margin-block: 16px;
+  color: #374960;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -.01em;
+}
+#consent a, .policy a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #165899;
+}
+#consent form > div {
+  gap: 10px;
+}
+#consent button {
+  flex: 1 0 auto;
+  justify-content: center;
+  padding-inline: 12px;
+}
+.policy {
+  max-width: 720px;
+  padding-block: 42px 80px;
+  overflow-wrap: anywhere;
+}
+.policy h1 {
+  font-size: clamp(38px, 6vw, 62px);
+  letter-spacing: -.06em;
+  line-height: 1.05;
+  margin-top: 40px;
+}
+.policy h2 {
+  margin-top: 36px;
+  scroll-margin-top: 24px;
+}
+.policy ul {
+  padding-left: 20px;
 }
