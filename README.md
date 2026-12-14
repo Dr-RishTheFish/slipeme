@@ -43,6 +43,8 @@ When an archive like `comparchfinalquestions.zip` sits alongside an already-extr
 
 ### Hands-Free Head Gesture Mode & Quick Move Drawer
 
+![Nod Yes to Remove and Shake No to Keep in Hands-Free Head Gesture Mode](docs/images/handsfree-gestures.jpg)
+
 ![Hands-Free head gesture status pill, inline media scrub, and Quick Move drawer](docs/images/handsfree-and-quickmove.jpg)
 
 Toggle **Hands-Free** in the toolbar to triage while leaning back: Slipeme locks onto the largest foreground face, auto-pauses if you look away (`> 35°`) or switch apps, flashes `NOD: REMOVE` or `SHAKE: KEEP` for `250ms` before animating the card away, and stops the camera immediately when toggled off.
