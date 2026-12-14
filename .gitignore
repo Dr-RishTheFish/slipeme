@@ -18,8 +18,9 @@ xcuserdata/
 *.xccheckout
 *.xcscmblueprint
 
-# Separate iPhone Subproject Repo
+# Separate iPhone Subproject Repo & Local AI Handoff
 Slipeme-iOS/
+HANDOFF.md
 
 # macOS & Editor Metadata
 .DS_Store

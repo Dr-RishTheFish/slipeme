@@ -134,9 +134,6 @@ Slipeme/
     ├── TrashQueueSheet.swift         # Reviewable staged removals + FileManager.trashItem commit
     └── QuickLookHelper.swift         # QLPreviewPanelDataSource & Delegate coordinator
 ```
-
-For contributors or AI agents working in the codebase, see [HANDOFF.md](HANDOFF.md) for a full symbol map and conventions.
-
 ---
 
 ## Privacy
