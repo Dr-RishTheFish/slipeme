@@ -1,0 +1,63 @@
+name: Slipeme
+options:
+  bundleIdPrefix: com.slipeme
+  deploymentTarget:
+    macOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+targets:
+  Slipeme:
+    type: application
+    platform: macOS
+    sources:
+      - path: Slipeme
+        excludes:
+          - Slipeme.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.slipeme.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Slipeme
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSCameraUsageDescription: "Slipeme uses your camera locally on-device to detect head nods and shakes in Hands-Free Mode. No video is ever recorded or stored."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_ENTITLEMENTS: Slipeme/Slipeme.entitlements
+        CODE_SIGN_IDENTITY: "-"
+        COMBINE_HIDPI_IMAGES: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+  SlipemeTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: SlipemeTests
+    dependencies:
+      - target: Slipeme
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.slipeme.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+          - "@loader_path/../Frameworks"
+schemes:
+  Slipeme:
+    build:
+      targets:
+        Slipeme: all
+        SlipemeTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - name: SlipemeTests
+    archive:
+      config: Release

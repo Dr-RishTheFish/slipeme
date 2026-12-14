@@ -1,0 +1,502 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0345CD9D88BA3DCBF1CE4ACD /* HeadPoseCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A41DEB16DFE4911912BC56AF /* HeadPoseCaptureService.swift */; };
+		05F1A54E0E8A0E16BADB5209 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D26BC615BBD90CFBA7D6FD /* ContentView.swift */; };
+		06A93B3ACEDCA589306507BE /* FileCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1184C8C837ADC8FC57031CEB /* FileCardView.swift */; };
+		0E49DA6E2116262392F88EEB /* TrashQueueSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E5CA4BC81DB6564D8CACC8 /* TrashQueueSheet.swift */; };
+		140F624E9319E5C8C3E01F32 /* SlipemeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2619ED9A3E04E4CB5FD37B1F /* SlipemeApp.swift */; };
+		14D7CB4F3283B22473D9DCF5 /* DeckFeaturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B267AEF5B80BE9B304D2A03 /* DeckFeaturesTests.swift */; };
+		16968285EEACA6492432A654 /* QuickMoveDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737F7442B7997E0A0BE694D2 /* QuickMoveDrawer.swift */; };
+		16E41F35101F0C5913D8F90F /* SmartDeckAnalyzerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88564D584F24551F31437252 /* SmartDeckAnalyzerTests.swift */; };
+		388B183086EFB03F68E16619 /* HandsFreeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF0BF9E4184ED4AC230CA92 /* HandsFreeViews.swift */; };
+		4EAFBEE6750DA582CD000CBC /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91FA342D2073F013CDC2CEA7 /* SessionStore.swift */; };
+		5C59A8318EC1569B59096965 /* InlinePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D26ED11494ADDB82B6E435A /* InlinePreviewView.swift */; };
+		85AA90698C648036989F487A /* FileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC2268B9015F26BFA505D78 /* FileItem.swift */; };
+		87E92CDCE3B47A18F2A01459 /* HeadGestureClassifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D15C9B6119A2A085A10CBD0E /* HeadGestureClassifierTests.swift */; };
+		9497849BAAFB134D58E22426 /* HeadGestureClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9066E15C7FDCD189F490C6C /* HeadGestureClassifier.swift */; };
+		9586D138F9F4F883E8B1020B /* DeckViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DA1B2E2E2384CAF06DC1999 /* DeckViewModel.swift */; };
+		97E115D201FEE86F90D5610C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D31E55B5FB03FB90FED8280 /* Assets.xcassets */; };
+		AB66077E5C3982742D7F541D /* QuickLookHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B6ECDE911706D7D50459E8 /* QuickLookHelper.swift */; };
+		B9A9BCAD1D316E2EED2A2AFA /* SmartDeckAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA4027C89FFC8DF2DC5AD221 /* SmartDeckAnalyzer.swift */; };
+		C3FF0B0F91FD348D9EA9169E /* SwipeDeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE2AFCEA323747DF3BA428F /* SwipeDeckView.swift */; };
+		FF42BAF02E5755B64EBA0ACB /* TrackpadSwipeHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943CA8DC5D72DCC915C1352F /* TrackpadSwipeHelper.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		91D652851EF51AAC77ACEF21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C43628ABC110E10564ED9EE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FDC886FBC07AF8D5C24ADC73;
+			remoteInfo = Slipeme;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1184C8C837ADC8FC57031CEB /* FileCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileCardView.swift; sourceTree = "<group>"; };
+		1DE2AFCEA323747DF3BA428F /* SwipeDeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeDeckView.swift; sourceTree = "<group>"; };
+		1DF0BF9E4184ED4AC230CA92 /* HandsFreeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandsFreeViews.swift; sourceTree = "<group>"; };
+		2619ED9A3E04E4CB5FD37B1F /* SlipemeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlipemeApp.swift; sourceTree = "<group>"; };
+		38D26BC615BBD90CFBA7D6FD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5D26ED11494ADDB82B6E435A /* InlinePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InlinePreviewView.swift; sourceTree = "<group>"; };
+		6B267AEF5B80BE9B304D2A03 /* DeckFeaturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckFeaturesTests.swift; sourceTree = "<group>"; };
+		737F7442B7997E0A0BE694D2 /* QuickMoveDrawer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickMoveDrawer.swift; sourceTree = "<group>"; };
+		7DA1B2E2E2384CAF06DC1999 /* DeckViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckViewModel.swift; sourceTree = "<group>"; };
+		88564D584F24551F31437252 /* SmartDeckAnalyzerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartDeckAnalyzerTests.swift; sourceTree = "<group>"; };
+		8D31E55B5FB03FB90FED8280 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		91FA342D2073F013CDC2CEA7 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		943CA8DC5D72DCC915C1352F /* TrackpadSwipeHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadSwipeHelper.swift; sourceTree = "<group>"; };
+		96E5CA4BC81DB6564D8CACC8 /* TrashQueueSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashQueueSheet.swift; sourceTree = "<group>"; };
+		99B6ECDE911706D7D50459E8 /* QuickLookHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookHelper.swift; sourceTree = "<group>"; };
+		A41DEB16DFE4911912BC56AF /* HeadPoseCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadPoseCaptureService.swift; sourceTree = "<group>"; };
+		B0AAEA958A601D27D7A95945 /* Slipeme.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Slipeme.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B811F56A384EC5E140659A71 /* SlipemeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SlipemeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D15C9B6119A2A085A10CBD0E /* HeadGestureClassifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadGestureClassifierTests.swift; sourceTree = "<group>"; };
+		DFC2268B9015F26BFA505D78 /* FileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileItem.swift; sourceTree = "<group>"; };
+		F9066E15C7FDCD189F490C6C /* HeadGestureClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadGestureClassifier.swift; sourceTree = "<group>"; };
+		FA4027C89FFC8DF2DC5AD221 /* SmartDeckAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartDeckAnalyzer.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		011C9289EBC7127E4E533C22 /* SlipemeTests */ = {
+			isa = PBXGroup;
+			children = (
+				6B267AEF5B80BE9B304D2A03 /* DeckFeaturesTests.swift */,
+				D15C9B6119A2A085A10CBD0E /* HeadGestureClassifierTests.swift */,
+				88564D584F24551F31437252 /* SmartDeckAnalyzerTests.swift */,
+			);
+			path = SlipemeTests;
+			sourceTree = "<group>";
+		};
+		41538C84B0FD4DA909E1A3E6 /* Slipeme */ = {
+			isa = PBXGroup;
+			children = (
+				8D31E55B5FB03FB90FED8280 /* Assets.xcassets */,
+				2619ED9A3E04E4CB5FD37B1F /* SlipemeApp.swift */,
+				F03FED7B102E86399E523BB2 /* Models */,
+				738FAD9A1FB50669526EEAFD /* ViewModels */,
+				48586C6207D8B28F53C3DE2B /* Views */,
+			);
+			path = Slipeme;
+			sourceTree = "<group>";
+		};
+		48586C6207D8B28F53C3DE2B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				38D26BC615BBD90CFBA7D6FD /* ContentView.swift */,
+				1184C8C837ADC8FC57031CEB /* FileCardView.swift */,
+				1DF0BF9E4184ED4AC230CA92 /* HandsFreeViews.swift */,
+				5D26ED11494ADDB82B6E435A /* InlinePreviewView.swift */,
+				99B6ECDE911706D7D50459E8 /* QuickLookHelper.swift */,
+				737F7442B7997E0A0BE694D2 /* QuickMoveDrawer.swift */,
+				1DE2AFCEA323747DF3BA428F /* SwipeDeckView.swift */,
+				943CA8DC5D72DCC915C1352F /* TrackpadSwipeHelper.swift */,
+				96E5CA4BC81DB6564D8CACC8 /* TrashQueueSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		723ED7EDC36BD47BDF555827 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B0AAEA958A601D27D7A95945 /* Slipeme.app */,
+				B811F56A384EC5E140659A71 /* SlipemeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		738FAD9A1FB50669526EEAFD /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				7DA1B2E2E2384CAF06DC1999 /* DeckViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		8BD592AFE1CF60AA59F16C5F = {
+			isa = PBXGroup;
+			children = (
+				41538C84B0FD4DA909E1A3E6 /* Slipeme */,
+				011C9289EBC7127E4E533C22 /* SlipemeTests */,
+				723ED7EDC36BD47BDF555827 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F03FED7B102E86399E523BB2 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DFC2268B9015F26BFA505D78 /* FileItem.swift */,
+				F9066E15C7FDCD189F490C6C /* HeadGestureClassifier.swift */,
+				A41DEB16DFE4911912BC56AF /* HeadPoseCaptureService.swift */,
+				91FA342D2073F013CDC2CEA7 /* SessionStore.swift */,
+				FA4027C89FFC8DF2DC5AD221 /* SmartDeckAnalyzer.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1333DAE14BB2BC693283D24A /* SlipemeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F2B5B76C5EB7171D3E35FE3 /* Build configuration list for PBXNativeTarget "SlipemeTests" */;
+			buildPhases = (
+				6D88886486038D45553A90EA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7F99AB893677ACC502500FAD /* PBXTargetDependency */,
+			);
+			name = SlipemeTests;
+			packageProductDependencies = (
+			);
+			productName = SlipemeTests;
+			productReference = B811F56A384EC5E140659A71 /* SlipemeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FDC886FBC07AF8D5C24ADC73 /* Slipeme */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D21513AE646C6D309384DBEE /* Build configuration list for PBXNativeTarget "Slipeme" */;
+			buildPhases = (
+				F4FBFF391F0E892AB958E847 /* Sources */,
+				814B803DFE7416DE1E3CDB9F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Slipeme;
+			packageProductDependencies = (
+			);
+			productName = Slipeme;
+			productReference = B0AAEA958A601D27D7A95945 /* Slipeme.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C43628ABC110E10564ED9EE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 15D7A018620539A8F9F616F5 /* Build configuration list for PBXProject "Slipeme" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8BD592AFE1CF60AA59F16C5F;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 723ED7EDC36BD47BDF555827 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FDC886FBC07AF8D5C24ADC73 /* Slipeme */,
+				1333DAE14BB2BC693283D24A /* SlipemeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		814B803DFE7416DE1E3CDB9F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97E115D201FEE86F90D5610C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6D88886486038D45553A90EA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14D7CB4F3283B22473D9DCF5 /* DeckFeaturesTests.swift in Sources */,
+				87E92CDCE3B47A18F2A01459 /* HeadGestureClassifierTests.swift in Sources */,
+				16E41F35101F0C5913D8F90F /* SmartDeckAnalyzerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F4FBFF391F0E892AB958E847 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				05F1A54E0E8A0E16BADB5209 /* ContentView.swift in Sources */,
+				9586D138F9F4F883E8B1020B /* DeckViewModel.swift in Sources */,
+				06A93B3ACEDCA589306507BE /* FileCardView.swift in Sources */,
+				85AA90698C648036989F487A /* FileItem.swift in Sources */,
+				388B183086EFB03F68E16619 /* HandsFreeViews.swift in Sources */,
+				9497849BAAFB134D58E22426 /* HeadGestureClassifier.swift in Sources */,
+				0345CD9D88BA3DCBF1CE4ACD /* HeadPoseCaptureService.swift in Sources */,
+				5C59A8318EC1569B59096965 /* InlinePreviewView.swift in Sources */,
+				AB66077E5C3982742D7F541D /* QuickLookHelper.swift in Sources */,
+				16968285EEACA6492432A654 /* QuickMoveDrawer.swift in Sources */,
+				4EAFBEE6750DA582CD000CBC /* SessionStore.swift in Sources */,
+				140F624E9319E5C8C3E01F32 /* SlipemeApp.swift in Sources */,
+				B9A9BCAD1D316E2EED2A2AFA /* SmartDeckAnalyzer.swift in Sources */,
+				C3FF0B0F91FD348D9EA9169E /* SwipeDeckView.swift in Sources */,
+				FF42BAF02E5755B64EBA0ACB /* TrackpadSwipeHelper.swift in Sources */,
+				0E49DA6E2116262392F88EEB /* TrashQueueSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7F99AB893677ACC502500FAD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FDC886FBC07AF8D5C24ADC73 /* Slipeme */;
+			targetProxy = 91D652851EF51AAC77ACEF21 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		715E7DEAA73E13F51AB8E10F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.slipeme.app.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Slipeme.app/Contents/MacOS/Slipeme";
+			};
+			name = Debug;
+		};
+		7FF1BEB12231B02B6B7CBC0C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Slipeme/Slipeme.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Slipeme;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Slipeme uses your camera locally on-device to detect head nods and shakes in Hands-Free Mode. No video is ever recorded or stored.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.slipeme.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		A2B35583AA1899B24D574CC3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.slipeme.app.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Slipeme.app/Contents/MacOS/Slipeme";
+			};
+			name = Release;
+		};
+		A57B469032146D6078747BEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Slipeme/Slipeme.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Slipeme;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Slipeme uses your camera locally on-device to detect head nods and shakes in Hands-Free Mode. No video is ever recorded or stored.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.slipeme.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B549234CF4B46F21FEC840AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		BDF570AC1E5D6B5C0A6E3FA8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		15D7A018620539A8F9F616F5 /* Build configuration list for PBXProject "Slipeme" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B549234CF4B46F21FEC840AF /* Debug */,
+				BDF570AC1E5D6B5C0A6E3FA8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8F2B5B76C5EB7171D3E35FE3 /* Build configuration list for PBXNativeTarget "SlipemeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				715E7DEAA73E13F51AB8E10F /* Debug */,
+				A2B35583AA1899B24D574CC3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D21513AE646C6D309384DBEE /* Build configuration list for PBXNativeTarget "Slipeme" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7FF1BEB12231B02B6B7CBC0C /* Debug */,
+				A57B469032146D6078747BEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C43628ABC110E10564ED9EE0 /* Project object */;
+}
