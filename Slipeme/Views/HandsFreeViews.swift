@@ -404,11 +404,11 @@ struct HandsFreeToolbarControl: View {
     private func sensitivitySubtitle(for sensitivity: HeadGestureSensitivity) -> String {
         switch sensitivity {
         case .responsive:
-            return "Subtle double-nod (~4°) · ~8° shake"
+            return "Subtle double-nod (~4.5°) · ~8° shake"
         case .balanced:
-            return "Comfortable double-nod (~5°) · ~11° shake"
+            return "Natural double-nod (~6°) · ~11° shake"
         case .deliberate:
-            return "Intentional double-nod (~7°) · ~14° shake"
+            return "Intentional double-nod (~8°) · ~14° shake"
         }
     }
 }
@@ -911,9 +911,15 @@ struct HandsFreeCalibrationCard: View {
 
             stepContent
 
-            HStack {
+            HStack(spacing: 8) {
                 Spacer()
                 if case .completed = headPoseService.calibrationStep {
+                    Button("Redo") {
+                        headPoseService.startGuidedCalibration()
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.regular)
+
                     Button("Done") {
                         headPoseService.cancelGuidedCalibration()
                     }
@@ -961,12 +967,16 @@ struct HandsFreeCalibrationCard: View {
 
         case .nod(let progress, let peakAmplitude):
             VStack(alignment: .leading, spacing: 10) {
-                Text("Step 2/3 · Nod down comfortably once or twice")
+                Text("Step 2/3 · Double-Nod")
                     .font(.subheadline.weight(.semibold))
 
-                Text("Measuring your comfortable nod amplitude.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Text(
+                    progress >= 0.5
+                        ? "1 of 2 nods detected — dip once more!"
+                        : "Nod comfortably down & back up twice (0/2)"
+                )
+                .font(.caption)
+                .foregroundStyle(progress >= 0.5 ? activeEmerald : .secondary)
 
                 ProgressView(value: min(1, max(0, progress)))
                     .tint(readyBlue)
@@ -981,12 +991,18 @@ struct HandsFreeCalibrationCard: View {
 
         case .shake(let progress, let peakSpan):
             VStack(alignment: .leading, spacing: 10) {
-                Text("Step 3/3 · Shake left & right naturally")
+                Text("Step 3/3 · Shake Left & Right")
                     .font(.subheadline.weight(.semibold))
 
-                Text("Measuring your natural left-to-right swing.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Text(
+                    progress >= 0.8
+                        ? "Got it — centering…"
+                        : (progress >= 0.4
+                            ? "Great! Now swing the other way"
+                            : "Shake your head left & right once naturally")
+                )
+                .font(.caption)
+                .foregroundStyle(progress >= 0.4 ? activeEmerald : .secondary)
 
                 ProgressView(value: min(1, max(0, progress)))
                     .tint(readyBlue)

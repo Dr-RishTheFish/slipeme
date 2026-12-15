@@ -47,22 +47,22 @@ struct HeadGestureClassifierTests {
         return (outputs, t)
     }
 
-    @Test("Sensitivity presets match exact Double-Nod and Shake parameters")
+    @Test("Sensitivity presets match exact v2.0 Double-Nod and Shake parameters")
     func sensitivityPresetsMatchSpec() {
-        #expect(HeadGestureSensitivity.responsive.shakeThreshold == 0.12)
-        #expect(HeadGestureSensitivity.responsive.nodThreshold == 0.055)
+        #expect(HeadGestureSensitivity.responsive.shakeThreshold == 0.14)
+        #expect(HeadGestureSensitivity.responsive.nodThreshold == 0.070)
         #expect(HeadGestureSensitivity.responsive.window == 0.90)
-        #expect(HeadGestureSensitivity.responsive.cooldown == 0.95)
+        #expect(HeadGestureSensitivity.responsive.cooldown == 1.00)
 
-        #expect(HeadGestureSensitivity.balanced.shakeThreshold == 0.16)
-        #expect(HeadGestureSensitivity.balanced.nodThreshold == 0.075)
+        #expect(HeadGestureSensitivity.balanced.shakeThreshold == 0.18)
+        #expect(HeadGestureSensitivity.balanced.nodThreshold == 0.095)
         #expect(HeadGestureSensitivity.balanced.window == 0.80)
-        #expect(HeadGestureSensitivity.balanced.cooldown == 1.15)
+        #expect(HeadGestureSensitivity.balanced.cooldown == 1.25)
 
-        #expect(HeadGestureSensitivity.deliberate.shakeThreshold == 0.21)
-        #expect(HeadGestureSensitivity.deliberate.nodThreshold == 0.105)
+        #expect(HeadGestureSensitivity.deliberate.shakeThreshold == 0.24)
+        #expect(HeadGestureSensitivity.deliberate.nodThreshold == 0.130)
         #expect(HeadGestureSensitivity.deliberate.window == 0.75)
-        #expect(HeadGestureSensitivity.deliberate.cooldown == 1.35)
+        #expect(HeadGestureSensitivity.deliberate.cooldown == 1.45)
     }
 
     @Test("Double-nod requires downward-first dip, advances nodProgress == 1, triggers .nodYes, and rejects chin-up-first")
@@ -72,7 +72,7 @@ struct HeadGestureClassifierTests {
 
         // Chin-up first (+pitch) must NOT start a nod or emit nodProgress == 1
         let chinUpFirst = runPhases(classifier, startTime: t1, phases: [
-            (yaw: 0.0, pitch: 0.18, frames: 4),
+            (yaw: 0.0, pitch: 0.20, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4)
         ])
         #expect(chinUpFirst.outputs.compactMap(\.event).isEmpty)
@@ -80,7 +80,7 @@ struct HeadGestureClassifierTests {
 
         // First downward dip + rebound enters awaitingSecondDip (nodProgress == 1) without firing
         let firstDip = runPhases(classifier, startTime: chinUpFirst.nextTime, phases: [
-            (yaw: 0.0, pitch: -0.16, frames: 4),
+            (yaw: 0.0, pitch: -0.18, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4)
         ])
         #expect(firstDip.outputs.compactMap(\.event).isEmpty)
@@ -88,7 +88,7 @@ struct HeadGestureClassifierTests {
 
         // Second downward dip + rebound completes double-nod -> .nodYes with nodProgress == 2
         let secondDip = runPhases(classifier, startTime: firstDip.nextTime, phases: [
-            (yaw: 0.0, pitch: -0.16, frames: 4),
+            (yaw: 0.0, pitch: -0.18, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4)
         ])
         let nodOutputs = secondDip.outputs.filter { $0.event == .nodYes }
@@ -104,23 +104,23 @@ struct HeadGestureClassifierTests {
 
         // One-way glance to the right and back to center -> nil (does not cross negative excursion)
         let oneWayGlance = runPhases(classifier, startTime: t1, phases: [
-            (yaw: 0.30, pitch: 0.0, frames: 6),
+            (yaw: 0.32, pitch: 0.0, frames: 6),
             (yaw: 0.0, pitch: 0.0, frames: 6)
         ])
         #expect(oneWayGlance.outputs.compactMap(\.event).isEmpty)
 
         // Equal-amplitude diagonal motion (pitchSpan >= yawSpan * 0.90) -> rejected
         let diagonal = runPhases(classifier, startTime: oneWayGlance.nextTime, phases: [
-            (yaw: 0.28, pitch: 0.28, frames: 5),
-            (yaw: -0.28, pitch: -0.28, frames: 5),
+            (yaw: 0.30, pitch: 0.30, frames: 5),
+            (yaw: -0.30, pitch: -0.30, frames: 5),
             (yaw: 0.0, pitch: 0.0, frames: 5)
         ])
         #expect(diagonal.outputs.compactMap(\.event).isEmpty)
 
-        // Off-center shake (-0.14 to +0.26) with slight vertical tilt (pitchSpan < yawSpan * 0.90) -> .shakeNo
+        // Off-center shake (-0.18 to +0.30) with slight vertical tilt (pitchSpan < yawSpan * 0.90) -> .shakeNo
         let tiltedShake = runPhases(classifier, startTime: diagonal.nextTime + 0.90, phases: [
-            (yaw: -0.16, pitch: 0.05, frames: 4),
-            (yaw: 0.28, pitch: -0.05, frames: 4),
+            (yaw: -0.18, pitch: 0.05, frames: 4),
+            (yaw: 0.32, pitch: -0.05, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 3)
         ])
         #expect(tiltedShake.outputs.compactMap(\.event) == [.shakeNo])
@@ -207,8 +207,8 @@ struct HeadGestureClassifierTests {
         #expect(events.isEmpty)
 
         let primaryDoubleNod: [Double] = [
-            -0.16, -0.16, -0.16, -0.16, 0.0, 0.0, 0.0, 0.0,
-            -0.16, -0.16, -0.16, -0.16, 0.0, 0.0, 0.0, 0.0
+            -0.18, -0.18, -0.18, -0.18, 0.0, 0.0, 0.0, 0.0,
+            -0.18, -0.18, -0.18, -0.18, 0.0, 0.0, 0.0, 0.0
         ]
         for pPitch in primaryDoubleNod {
             let primary = HeadPoseSample(timestamp: t, yaw: 0.0, pitch: pPitch, confidence: 0.95, boundingArea: 0.35)
@@ -220,25 +220,25 @@ struct HeadGestureClassifierTests {
         #expect(events == [.nodYes])
     }
 
-    @Test("Gestures inside 1.15s balanced cooldown are suppressed, then re-enabled afterward")
+    @Test("Gestures inside 1.25s balanced cooldown are suppressed, then re-enabled afterward")
     func cooldownSuppressesSecondTrigger() {
         let classifier = HeadGestureClassifier(sensitivity: .balanced)
         let t1 = calibrate(classifier)
 
         let firstDoubleNod = runPhases(classifier, startTime: t1, phases: [
-            (yaw: 0.0, pitch: -0.16, frames: 4),
+            (yaw: 0.0, pitch: -0.18, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4),
-            (yaw: 0.0, pitch: -0.16, frames: 4),
+            (yaw: 0.0, pitch: -0.18, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4)
         ])
         let firstTrigger = firstDoubleNod.outputs.first { $0.event == .nodYes }
         #expect(firstTrigger != nil)
 
-        // Second double-nod inside 1.15s cooldown must be suppressed with isCooldown == true
+        // Second double-nod inside 1.25s cooldown must be suppressed with isCooldown == true
         let insideCooldown = runPhases(classifier, startTime: firstDoubleNod.nextTime, phases: [
-            (yaw: 0.0, pitch: -0.18, frames: 4),
+            (yaw: 0.0, pitch: -0.20, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4),
-            (yaw: 0.0, pitch: -0.18, frames: 4),
+            (yaw: 0.0, pitch: -0.20, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4)
         ])
         #expect(insideCooldown.outputs.compactMap(\.event).isEmpty)
@@ -247,9 +247,9 @@ struct HeadGestureClassifierTests {
         // After cooldown expires, a fresh double-nod triggers again
         let afterCooldownStart = firstDoubleNod.nextTime + HeadGestureSensitivity.balanced.cooldown + 0.10
         let postCooldown = runPhases(classifier, startTime: afterCooldownStart, phases: [
-            (yaw: 0.0, pitch: -0.16, frames: 4),
+            (yaw: 0.0, pitch: -0.18, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4),
-            (yaw: 0.0, pitch: -0.16, frames: 4),
+            (yaw: 0.0, pitch: -0.18, frames: 4),
             (yaw: 0.0, pitch: 0.0, frames: 4)
         ])
         #expect(postCooldown.outputs.compactMap(\.event) == [.nodYes])
@@ -283,17 +283,15 @@ struct HeadGestureClassifierTests {
         #expect(events.isEmpty)
     }
 
-    @Test("3-step guided calibration produces personal thresholds, overrides defaults, and suppresses swipes")
-    func guidedCalibrationFlowAndCustomThresholds() throws {
+    @Test("Gesture-gated guided calibration waits indefinitely during .nod/.shake and clamps personal floors")
+    func gestureGatedCalibrationWaitsAndClampsFloors() throws {
         let classifier = HeadGestureClassifier(sensitivity: .deliberate)
-        #expect(classifier.effectiveNodThreshold == HeadGestureSensitivity.deliberate.nodThreshold)
-        #expect(classifier.effectiveShakeThreshold == HeadGestureSensitivity.deliberate.shakeThreshold)
-
         classifier.startGuidedCalibration()
+
         var t: TimeInterval = 0
         var allOutputs: [HeadGestureClassifierOutput] = []
 
-        // Step 1: Neutral pose for 0.85s (>= 0.80s) at slight offset baseline (0.04, -0.02)
+        // Step 1: Neutral pose for 0.85s (>= 0.80s) at slight baseline offset (0.04, -0.02)
         while t <= 0.85 {
             let out = classifier.process(
                 HeadPoseSample(timestamp: t, yaw: 0.04, pitch: -0.02, confidence: 0.95)
@@ -301,78 +299,106 @@ struct HeadGestureClassifierTests {
             allOutputs.append(out)
             t += frameStep
         }
-        #expect(allOutputs.contains {
-            if case .neutral = $0.calibrationStep { return true }
+
+        // Step 2 (.nod): Feeding 4.0s of neutral frames MUST keep calibration in .nod(progress: 0.0) indefinitely!
+        let idleNodEnd = t + 4.0
+        var lastIdleNodOut: HeadGestureClassifierOutput?
+        while t <= idleNodEnd {
+            let out = classifier.process(
+                HeadPoseSample(timestamp: t, yaw: 0.04, pitch: -0.02, confidence: 0.95)
+            )
+            allOutputs.append(out)
+            lastIdleNodOut = out
+            t += frameStep
+        }
+        #expect(lastIdleNodOut?.calibrationStep == .nod(progress: 0.0, peakAmplitude: 0.0))
+
+        // 1st gentle dip (~0.070) + rebound -> stays in .nod with progress == 0.5
+        let firstCalDip = runPhases(classifier, startTime: t, phases: [
+            (yaw: 0.04, pitch: -0.02 - 0.080, frames: 5),
+            (yaw: 0.04, pitch: -0.02, frames: 5)
+        ])
+        allOutputs.append(contentsOf: firstCalDip.outputs)
+        t = firstCalDip.nextTime
+        if case .nod(let progress, let peak) = firstCalDip.outputs.last?.calibrationStep {
+            #expect(progress == 0.5)
+            #expect(peak >= 0.050)
+        } else {
+            Issue.record("Expected .nod(progress: 0.5) after 1st nod dip")
+        }
+
+        // 2nd gentle dip + rebound -> transitions cleanly to .shake(progress: 0.0)
+        let secondCalDip = runPhases(classifier, startTime: t, phases: [
+            (yaw: 0.04, pitch: -0.02 - 0.080, frames: 5),
+            (yaw: 0.04, pitch: -0.02, frames: 5)
+        ])
+        allOutputs.append(contentsOf: secondCalDip.outputs)
+        t = secondCalDip.nextTime
+        #expect(secondCalDip.outputs.contains {
+            if case .shake(let progress, _) = $0.calibrationStep { return progress == 0.0 }
             return false
         })
 
-        // Step 2: Nod phase for 1.65s (>= 1.60s) with gentle ~0.070 dip (relative to -0.02 baseline)
-        var sawNodStep = false
-        let nodEnd = t + 1.65
-        var nodFrame = 0
-        while t <= nodEnd {
-            let pitchDelta: Double = (nodFrame >= 5 && nodFrame < 14) ? -0.075 : 0.0
+        // Step 3 (.shake): Feeding 4.0s of neutral frames MUST keep calibration in .shake(progress: 0.0) indefinitely!
+        let idleShakeEnd = t + 4.0
+        var lastIdleShakeOut: HeadGestureClassifierOutput?
+        while t <= idleShakeEnd {
             let out = classifier.process(
-                HeadPoseSample(timestamp: t, yaw: 0.04, pitch: -0.02 + pitchDelta, confidence: 0.95)
+                HeadPoseSample(timestamp: t, yaw: 0.04, pitch: -0.02, confidence: 0.95)
             )
             allOutputs.append(out)
-            if case .nod = out.calibrationStep { sawNodStep = true }
-            nodFrame += 1
+            lastIdleShakeOut = out
             t += frameStep
         }
-        #expect(sawNodStep)
+        if case .shake(let progress, _) = lastIdleShakeOut?.calibrationStep {
+            #expect(progress == 0.0)
+        } else {
+            Issue.record("Expected calibration to remain in .shake(progress: 0.0) during 4.0s idle")
+        }
 
-        // Step 3: Shake phase for 1.65s (>= 1.60s) with gentle +-0.14 yaw swing
-        var sawShakeStep = false
-        var completedCalibration: PersonalHeadCalibration?
-        let shakeEnd = t + 1.75
-        var shakeFrame = 0
-        while t <= shakeEnd {
-            let yawDelta: Double
-            if shakeFrame >= 5 && shakeFrame < 14 {
-                yawDelta = -0.15
-            } else if shakeFrame >= 16 && shakeFrame < 25 {
-                yawDelta = 0.15
-            } else {
-                yawDelta = 0.0
-            }
-            let out = classifier.process(
-                HeadPoseSample(timestamp: t, yaw: 0.04 + yawDelta, pitch: -0.02, confidence: 0.95)
-            )
-            allOutputs.append(out)
-            if case .shake = out.calibrationStep { sawShakeStep = true }
-            if case .completed(let cal) = out.calibrationStep {
-                completedCalibration = cal
+        // Perform a real two-sided left-right shake (>= 0.08 each side, >= 0.18 span) + brief settle
+        var completedCal: PersonalHeadCalibration?
+        let shakeSchedule: [(yaw: Double, frames: Int)] = [
+            (0.04 - 0.12, 6),
+            (0.04 + 0.12, 6),
+            (0.04, 15)
+        ]
+        for segment in shakeSchedule where completedCal == nil {
+            for _ in 0..<segment.frames {
+                let out = classifier.process(
+                    HeadPoseSample(timestamp: t, yaw: segment.yaw, pitch: -0.02, confidence: 0.95)
+                )
+                allOutputs.append(out)
                 t += frameStep
-                break
+                if case .completed(let cal) = out.calibrationStep {
+                    completedCal = cal
+                    break
+                }
             }
-            shakeFrame += 1
-            t += frameStep
         }
-        #expect(sawShakeStep)
-        let savedCal = try #require(completedCalibration)
+        let savedCal = try #require(completedCal)
         #expect(classifier.customCalibration == savedCal)
 
-        // Calibration movements MUST NEVER emit a swipe event and must keep isCooldown == true
+        // Floor clamping: nod >= 0.065 (<= 0.16), shake >= 0.11 (<= 0.26)
+        #expect(savedCal.nodThreshold >= 0.065 && savedCal.nodThreshold <= 0.16)
+        #expect(savedCal.shakeThreshold >= 0.11 && savedCal.shakeThreshold <= 0.26)
+        #expect(savedCal.nodThreshold < HeadGestureSensitivity.deliberate.nodThreshold)
+        #expect(savedCal.shakeThreshold < HeadGestureSensitivity.deliberate.shakeThreshold)
+
+        // Calibration never emits swipe events and stays in cooldown
         #expect(allOutputs.compactMap(\.event).isEmpty)
         #expect(allOutputs.allSatisfy { $0.isCooldown })
 
-        // Personal thresholds should override deliberate defaults (0.105 / 0.21) with gentler personalized thresholds
-        #expect(savedCal.nodThreshold >= 0.035 && savedCal.nodThreshold < HeadGestureSensitivity.deliberate.nodThreshold)
-        #expect(savedCal.shakeThreshold >= 0.08 && savedCal.shakeThreshold < HeadGestureSensitivity.deliberate.shakeThreshold)
-        #expect(classifier.effectiveNodThreshold == savedCal.nodThreshold)
-        #expect(classifier.effectiveShakeThreshold == savedCal.shakeThreshold)
-
-        // Verify a subtle double-nod (~0.060 pitch dip, smaller than deliberate 0.105!) now triggers .nodYes
-        let subtleNod = runPhases(classifier, startTime: t, phases: [
-            (yaw: 0.04, pitch: -0.02 - 0.070, frames: 4),
+        // Verify subtle double-nod below deliberate threshold (0.130) now triggers via personal threshold
+        let subtleNod = runPhases(classifier, startTime: t + 0.05, phases: [
+            (yaw: 0.04, pitch: -0.02 - 0.095, frames: 4),
             (yaw: 0.04, pitch: -0.02, frames: 4),
-            (yaw: 0.04, pitch: -0.02 - 0.070, frames: 4),
+            (yaw: 0.04, pitch: -0.02 - 0.095, frames: 4),
             (yaw: 0.04, pitch: -0.02, frames: 4)
         ])
         #expect(subtleNod.outputs.compactMap(\.event) == [.nodYes])
 
-        // Canceling an in-progress calibration preserves customCalibration; resetCalibration clears it
+        // Cancel preserves saved calibration; reset clears it back to preset defaults
         classifier.startGuidedCalibration()
         classifier.cancelGuidedCalibration()
         #expect(classifier.customCalibration == savedCal)
@@ -380,6 +406,7 @@ struct HeadGestureClassifierTests {
         classifier.resetCalibration()
         #expect(classifier.customCalibration == nil)
         #expect(classifier.effectiveNodThreshold == HeadGestureSensitivity.deliberate.nodThreshold)
+        #expect(classifier.effectiveShakeThreshold == HeadGestureSensitivity.deliberate.shakeThreshold)
     }
 
     @Test("HandsFreeSourceMode and resolveActiveSource prefer AirPods in auto when connected and fall back to camera")

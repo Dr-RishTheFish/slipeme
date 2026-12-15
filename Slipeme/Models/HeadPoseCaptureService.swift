@@ -195,13 +195,22 @@ final class HeadPoseCaptureService {
             nodProgress = 0
             isReadyForGesture = false
             faceMapping = nil
-            if calibrationStep != .idle {
-                cancelGuidedCalibration()
+            switch calibrationStep {
+            case .neutral, .nod, .shake:
+                calibrationStep = .neutral(progress: 0)
+            case .idle, .completed:
+                break
             }
             if status != .permissionDenied && status != .cameraUnavailable {
                 status = .inactive
             }
         } else {
+            switch calibrationStep {
+            case .neutral, .nod, .shake:
+                calibrationStep = .neutral(progress: 0)
+            case .idle, .completed:
+                break
+            }
             activateResolvedSource()
         }
     }
